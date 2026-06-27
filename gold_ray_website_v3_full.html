@@ -1,0 +1,272 @@
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --gd: #0d2b22; --gm: #1a4a35; --gold: #c9a84c; --gl: #e2c97e;
+  --gdim: rgba(201,168,76,0.12); --gborder: rgba(201,168,76,0.3);
+  --w: #f5f0e8; --wd: rgba(245,240,232,0.65); --wm: rgba(245,240,232,0.4);
+}
+.gr { font-family: var(--font-sans); }
+
+.hero { background: var(--gd); padding: 2.5rem 2rem 2rem; text-align: center; }
+.logo-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #e8d080, #b8882a 60%, #8a6010);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 10px;
+  box-shadow: 0 0 28px rgba(201,168,76,0.2);
+}
+.logo-diamond { width: 30px; height: 30px; border: 1.5px solid rgba(10,30,20,0.5); transform: rotate(45deg); }
+.logo-name { font-size: 20px; font-weight: 500; letter-spacing: 4px; color: var(--gl); font-family: Georgia,serif; text-transform: uppercase; }
+.logo-sub { font-size: 9px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin: 2px 0 14px; }
+.hero-div { width: 50px; height: 1px; background: linear-gradient(90deg,transparent,var(--gold),transparent); margin: 0 auto 12px; }
+.hero-tag { font-size: 14px; color: var(--wd); font-style: italic; margin-bottom: 14px; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+.badges { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.badge { background: var(--gdim); border: 0.5px solid var(--gborder); border-radius: 20px; padding: 4px 12px; font-size: 11px; color: var(--gl); }
+
+nav { background: var(--gm); display: flex; border-bottom: 0.5px solid var(--gborder); overflow-x: auto; }
+nav a { padding: 12px 20px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--wm); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; cursor: pointer; }
+nav a.active, nav a:hover { color: var(--gl); border-bottom-color: var(--gold); }
+
+.sec { padding: 1.75rem 1.5rem; }
+.sec-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 1.1rem; }
+.sec-hd .line { flex: 1; height: 0.5px; background: linear-gradient(90deg,var(--gborder),transparent); }
+.sec-title { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.sec-title i { font-size: 14px; vertical-align: -2px; margin-right: 5px; }
+.div { height: 0.5px; background: var(--border); margin: 0 1.5rem; }
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.info-card { background: var(--surface-1); border: 0.5px solid var(--border); border-top: 2px solid var(--gold); border-radius: 0 0 8px 8px; padding: 0.75rem; }
+.info-card .lbl { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.info-card .val { font-size: 12px; color: var(--text-primary); line-height: 1.4; }
+
+.prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.prod-card { background: var(--surface-2); border: 0.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+.prod-img {
+  height: 110px;
+  background: #1a1a1a;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.prod-img-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 6px;
+}
+.prod-icon-lg { font-size: 32px; color: var(--gold); opacity: 0.7; }
+.prod-img-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(201,168,76,0.5); }
+.prod-bottom { padding: 10px; border-top: 0.5px solid var(--gborder); background: linear-gradient(180deg, #111a14, #0d2b22); }
+.prod-name { font-size: 11px; font-weight: 500; color: var(--gl); line-height: 1.3; margin-bottom: 3px; }
+.prod-desc { font-size: 10px; color: var(--wm); line-height: 1.4; }
+.prod-tag { display: inline-block; background: var(--gdim); color: var(--gold); font-size: 9px; padding: 2px 6px; border-radius: 3px; margin-top: 4px; border: 0.5px solid var(--gborder); }
+
+.contact-wrap { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+.contact-head { background: var(--gd); padding: 0.9rem 1.25rem; display: flex; align-items: center; gap: 8px; }
+.contact-head span { font-size: 12px; color: var(--gl); letter-spacing: 1px; }
+.contact-body { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 10px; }
+.crow { display: flex; align-items: flex-start; gap: 10px; }
+.cicon { width: 30px; height: 30px; flex-shrink: 0; background: var(--gdim); border: 0.5px solid var(--gborder); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.cicon i { font-size: 14px; color: var(--gold); }
+.ct .lbl { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1px; }
+.ct .val { font-size: 12px; color: var(--text-primary); line-height: 1.5; }
+.ct .val a { color: var(--text-accent); text-decoration: none; }
+
+.footer { background: var(--gd); padding: 1.25rem 2rem; text-align: center; border-top: 0.5px solid var(--gborder); }
+.fn { font-size: 13px; letter-spacing: 3px; color: var(--gl); font-family: Georgia,serif; text-transform: uppercase; }
+.fs { font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+.fp { font-size: 10px; color: var(--wm); }
+
+.notice { background: var(--gdim); border: 0.5px solid var(--gborder); border-radius: 8px; padding: 8px 12px; font-size: 11px; color: var(--gold); display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Website company profile PT Gold Ray Industrial Indonesia lengkap dengan galeri produk dan kontak</h2>
+
+<div class="gr">
+
+<div class="hero">
+  <div class="logo-circle"><div class="logo-diamond"></div></div>
+  <div class="logo-name">Goldray</div>
+  <div class="logo-sub">Industrial Indonesia</div>
+  <div class="hero-div"></div>
+  <p class="hero-tag">Presisi logam yang tak tertandingi — produsen cutting dies, mould, dan JIG untuk industri manufaktur.</p>
+  <div class="badges">
+    <span class="badge"><i class="ti ti-certificate" aria-hidden="true"></i> PMA Terdaftar</span>
+    <span class="badge"><i class="ti ti-map-pin" aria-hidden="true"></i> Cirebon, Jawa Barat</span>
+    <span class="badge"><i class="ti ti-phone" aria-hidden="true"></i> 0231 8858653</span>
+  </div>
+</div>
+
+<nav>
+  <a class="active" href="#">Tentang Kami</a>
+  <a href="#">Produk</a>
+  <a href="#">Galeri</a>
+  <a href="#">Kontak</a>
+</nav>
+
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-title"><i class="ti ti-building-factory-2" aria-hidden="true"></i>Profil perusahaan</div>
+    <div class="line"></div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="lbl">Status</div><div class="val">PMA (Penanaman Modal Asing)</div></div>
+    <div class="info-card"><div class="lbl">Bidang usaha</div><div class="val">Industri Pengolahan Logam & Besi</div></div>
+    <div class="info-card"><div class="lbl">Lokasi</div><div class="val">Jl. Petireman No. 51E, Cirebon</div></div>
+    <div class="info-card"><div class="lbl">Telepon</div><div class="val">0231 8858653 / 082298530261</div></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-title"><i class="ti ti-layers-intersect" aria-hidden="true"></i>Produk kami</div>
+    <div class="line"></div>
+  </div>
+  <div class="notice">
+    <i class="ti ti-photo" aria-hidden="true" style="font-size:14px"></i>
+    Foto produk asli dapat ditambahkan di sini setelah website dibuat
+  </div>
+  <div class="prod-grid">
+
+    <div class="prod-card">
+      <div class="prod-img" style="background:#0f1a10">
+        <div class="prod-img-inner">
+          <i class="ti ti-cut prod-icon-lg" aria-hidden="true"></i>
+          <span class="prod-img-label">Foto produk</span>
+        </div>
+      </div>
+      <div class="prod-bottom">
+        <div class="prod-name">Cutting Dies</div>
+        <div class="prod-desc">Pisau potong presisi berbagai variasi</div>
+        <span class="prod-tag">Coldbend · Thompson</span>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img" style="background:#131510">
+        <div class="prod-img-inner">
+          <i class="ti ti-box prod-icon-lg" aria-hidden="true"></i>
+          <span class="prod-img-label">Foto produk</span>
+        </div>
+      </div>
+      <div class="prod-bottom">
+        <div class="prod-name">Thomson Mould</div>
+        <div class="prod-desc">Cetakan presisi sistem Thomson</div>
+        <span class="prod-tag">Baja · Aluminium</span>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img" style="background:#111218">
+        <div class="prod-img-inner">
+          <i class="ti ti-layers prod-icon-lg" aria-hidden="true"></i>
+          <span class="prod-img-label">Foto produk</span>
+        </div>
+      </div>
+      <div class="prod-bottom">
+        <div class="prod-name">Noso Mould</div>
+        <div class="prod-desc">Cetakan khusus Noso berkualitas tinggi</div>
+        <span class="prod-tag">Custom size</span>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img" style="background:#101418">
+        <div class="prod-img-inner">
+          <i class="ti ti-cpu prod-icon-lg" aria-hidden="true"></i>
+          <span class="prod-img-label">Foto produk</span>
+        </div>
+      </div>
+      <div class="prod-bottom">
+        <div class="prod-name">CNC Mould</div>
+        <div class="prod-desc">Cetakan CNC presisi tinggi</div>
+        <span class="prod-tag">CNC machined</span>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img" style="background:#14120e">
+        <div class="prod-img-inner">
+          <i class="ti ti-tool prod-icon-lg" aria-hidden="true"></i>
+          <span class="prod-img-label">Foto produk</span>
+        </div>
+      </div>
+      <div class="prod-bottom">
+        <div class="prod-name">Kuningan Mould</div>
+        <div class="prod-desc">Cetakan berbahan kuningan pilihan</div>
+        <span class="prod-tag">Kuningan</span>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img" style="background:#0f1310">
+        <div class="prod-img-inner">
+          <i class="ti ti-settings-2 prod-icon-lg" aria-hidden="true"></i>
+          <span class="prod-img-label">Foto produk</span>
+        </div>
+      </div>
+      <div class="prod-bottom">
+        <div class="prod-name">JIG</div>
+        <div class="prod-desc">Alat bantu produksi presisi tinggi</div>
+        <span class="prod-tag">Industrial</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div class="sec">
+  <div class="sec-hd">
+    <div class="sec-title"><i class="ti ti-map-pin" aria-hidden="true"></i>Kontak & lokasi</div>
+    <div class="line"></div>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-head">
+      <i class="ti ti-building-skyscraper" aria-hidden="true" style="font-size:15px;color:var(--gold)"></i>
+      <span>PT Gold Ray Industrial Indonesia</span>
+    </div>
+    <div class="contact-body">
+      <div class="crow">
+        <div class="cicon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+        <div class="ct">
+          <div class="lbl">Alamat</div>
+          <div class="val">Jl. Petireman No. 51E RT.003/RW.011, Pegambiran, Lemahwungkuk, Kota Cirebon, Jawa Barat</div>
+        </div>
+      </div>
+      <div class="crow">
+        <div class="cicon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+        <div class="ct">
+          <div class="lbl">Telepon</div>
+          <div class="val"><a href="tel:02318858653">0231 8858653</a> / <a href="tel:082298530261">082298530261</a></div>
+        </div>
+      </div>
+      <div class="crow">
+        <div class="cicon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+        <div class="ct">
+          <div class="lbl">Email</div>
+          <div class="val"><a href="mailto:purchasinggoldray@gmail.com">purchasinggoldray@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="crow">
+        <div class="cicon"><i class="ti ti-file-certificate" aria-hidden="true"></i></div>
+        <div class="ct">
+          <div class="lbl">Kepatuhan industri</div>
+          <div class="val">Terdaftar aktif di SIINas — Sistem Informasi Industri Nasional</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="fn">Goldray</div>
+  <div class="fs">Industrial Indonesia</div>
+  <p class="fp">Cutting Dies | Thomson Mould | Noso Mould | CNC Mould | Kuningan Mould | JIG</p>
+  <p class="fp" style="margin-top:6px">© 2026 PT Gold Ray Industrial Indonesia. All rights reserved.</p>
+</div>
+
+</div>
